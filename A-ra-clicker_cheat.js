@@ -40,4 +40,34 @@
     function disablecharacterlimit(){
         const namediv = document.getElementsByClassName("item")[8]
         namediv.innerHTML = '<input id="nm" placeholder="Tu nombre (2-16 letras)"><button id="sv">Guardar nombre</button>'
+        $("sv").onclick = function() {
+                var v = $("nm").value;
+                LB.name = v;
+                $("nm").value = v;
+                try {
+                    localStorage.setItem("raName", v)
+                } catch (e) {}
+                lbInit();
+                lbPush(true);
+                renderRank()
+            }
     }
+
+    // Funciones en pruebas (NO COPIAR) <------------------------------------------------------------
+    function registerinlb(name){
+        localStorage.setItem("raName",name)
+        lbPush(name)
+        console.log("Anotado en las clasificaciones con el nombre ")
+    }
+
+        $("sv").onclick = function() {
+                var v = $("nm").value;
+                LB.name = v;
+                $("nm").value = v;
+                try {
+                    localStorage.setItem("raName", v)
+                } catch (e) {}
+                lbInit();
+                lbPush(true);
+                renderRank()
+            }
