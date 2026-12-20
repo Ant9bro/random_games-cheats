@@ -1,4 +1,5 @@
-// Este hack es para tener las monedas que quieras y los clicks que quieras.
+// Este hack es para tener las monedas que quieras y los clicks que quieras. 
+// NOTA: El hack "Desactivar límite de caracteres" es para el campo del nombre en el ranking". 
 
 // Forma con interfaz gráfica (copiar TODO y pegar en la consola, tal como se explica en el README). 
 
@@ -19,6 +20,7 @@
         <input type="text" id="coinsValue" placeholder="Monedas"><br><br>
         <button onclick="clickshack()" id="applyClicksChange">Cambiar clicks</button><br><br>
         <input type="text" id="clicksValue" placeholder="Clicks"><br><br>
+        <button onclick="disablecharacterlimit()" id="disableCharacterLimit">Desactivar límite de caracteres</button><br><br>
     `;
     document.body.appendChild(hacks_gui);
 
@@ -28,8 +30,14 @@
         S.coins=coinsValue
         render()
     }
+    
     function clickshack(){
         const clicksValue = document.getElementById('clicksValue').value
         S.clicks=clicksValue
         render()
+    }
+
+    function disablecharacterlimit(){
+        const namediv = document.getElementsByClassName("item")[8]
+        namediv.innerHTML = '<input id="nm" placeholder="Tu nombre (2-16 letras)"><button id="sv">Guardar nombre</button>'
     }
